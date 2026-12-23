@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胡志明大頭洗完洗小頭｜5天4夜順遊行程規劃</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F4ECE1;
+      --ink: #1E2424;
+      --ink-muted: #5C6666;
+      --emerald: #0F3D3E;
+      --emerald-light: #1B5E60;
+      --terracotta: #D96B43;
+      --gold: #C89B3C;
+      --night-bg: #1B1633;
+      --night-card: #251F47;
+      --night-accent: #F4A261;
+      --night-glow: #A882FF;
+      --spa-color: #2E7D6B;
+      --food-color: #C85A32;
+      --cafe-color: #8C5A3C;
+      --sight-color: #2A628F;
+      --border: #E6DDD0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 10px rgba(15, 61, 62, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 61, 62, 0.09);
+
+      --day1: #D96B43;
+      --day2: #0F6B5C;
+      --day3: #C98A1C;
+      --day4: #5C4B99;
+      --day5: #2C7DA0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0D3233 0%, #164B4D 52%, #242142 100%);
+      color: #FFFDF9;
+      padding: 56px 20px 44px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(217, 107, 67, 0.28), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(200, 155, 60, 0.2), transparent 40%),
+        radial-gradient(circle at 55% 100%, rgba(168, 130, 255, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #F9E5C2;
+      margin-bottom: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.02rem;
+      color: rgba(255, 253, 249, 0.84);
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #F7D188;
+      line-height: 1.25;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: rgba(255, 253, 249, 0.8);
+      margin-top: 2px;
+    }
+    .hero-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rule-chip {
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 61, 62, 0.55);
+      border: 1px solid rgba(247, 209, 136, 0.35);
+      color: #FFF4DF;
+    }
+
+    /* Sticky Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .day-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-tab:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+    .day-tab.active {
+      background: var(--emerald);
+      color: #FFF;
+      border-color: var(--emerald);
+      box-shadow: 0 4px 12px rgba(15, 61, 62, 0.22);
+    }
+    .day-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active {
+      background: var(--terracotta);
+      color: #FFF;
+      border-color: var(--terracotta);
+    }
+    .filter-pill.bar-filter.active {
+      background: var(--night-bg);
+      color: #F7D188;
+      border-color: var(--night-bg);
+    }
+    .btn-print {
+      border: 1px solid var(--emerald);
+      background: transparent;
+      color: var(--emerald);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-print:hover {
+      background: var(--emerald);
+      color: #FFF;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Resolved Links Banner */
+    .resolved-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .resolved-card {
+      background: linear-gradient(135deg, #1E1938 0%, #2C2452 100%);
+      color: #FAF6F0;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 1px solid rgba(168, 130, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(27, 22, 51, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .resolved-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .resolved-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(244, 162, 97, 0.2);
+      color: #F4A261;
+      border: 1px solid rgba(244, 162, 97, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .resolved-day {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #C8B6FF;
+    }
+    .resolved-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFF;
+    }
+    .resolved-card p {
+      font-size: 0.85rem;
+      color: rgba(255, 253, 249, 0.8);
+    }
+    .resolved-link {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #F7D188;
+      text-decoration: none;
+    }
+    .resolved-link:hover { text-decoration: underline; }
+
+    /* Interactive Map Section */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+    }
+    .map-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-warm);
+    }
+    .map-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    #map {
+      width: 100%;
+      height: 390px;
+      background: #E8E2D8;
+      z-index: 1;
+    }
+    .map-hint {
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: #ECE4D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--terracotta));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Day Sections */
+    .day-section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    .day-section.hidden { display: none; }
+
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .day-banner[data-day="1"] { border-left-color: var(--day1); }
+    .day-banner[data-day="2"] { border-left-color: var(--day2); }
+    .day-banner[data-day="3"] { border-left-color: var(--day3); }
+    .day-banner[data-day="4"] { border-left-color: var(--day4); }
+    .day-banner[data-day="5"] { border-left-color: var(--day5); }
+
+    .day-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .day-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .day-zone {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-warm);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .day-banner h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .day-route-chain {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+    .day-hotel-breakfast {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: #E8F3F1;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, #D7CCBC, #E6DDD0);
+    }
+
+    .stop-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .stop-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #CFC3B2;
+    }
+    .stop-card.hidden-by-filter { display: none; }
+    .stop-card.checked {
+      opacity: 0.72;
+      background: #F8F6F2;
+    }
+    .stop-card.checked .stop-name {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .stop-card::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--emerald);
+      z-index: 2;
+    }
+
+    /* Nightlife / Bar Card Style */
+    .stop-card.is-bar {
+      background: linear-gradient(135deg, #1E1938 0%, #29224D 100%);
+      border-color: rgba(168, 130, 255, 0.4);
+      color: #FFFDF9;
+    }
+    .stop-card.is-bar::before {
+      border-color: #F4A261;
+      background: #1E1938;
+      box-shadow: 0 0 0 4px rgba(244, 162, 97, 0.25);
+    }
+    .stop-card.is-bar .stop-sub,
+    .stop-card.is-bar .stop-desc,
+    .stop-card.is-bar .stop-meta {
+      color: rgba(255, 253, 249, 0.82);
+    }
+    .stop-card.is-bar .stop-name { color: #FFF; }
+    .stop-card.is-bar .stop-tip {
+      background: rgba(255, 255, 255, 0.09);
+      border-left-color: #F4A261;
+      color: #FCE2C4;
+    }
+    .stop-card.is-bar .btn-map {
+      background: rgba(244, 162, 97, 0.2);
+      color: #F7D188;
+      border-color: rgba(244, 162, 97, 0.45);
+    }
+    .stop-card.is-bar .btn-map:hover {
+      background: #F4A261;
+      color: #1B1633;
+    }
+    .stop-card.is-bar .btn-locate {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E0D6FF;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Optional Card Style */
+    .stop-card.is-optional {
+      border-style: dashed;
+      border-color: #C89B3C;
+      background: #FFFDF7;
+    }
+
+    .stop-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .stop-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #EFE7DA;
+      color: #3D352B;
+    }
+    .stop-card.is-bar .time-badge {
+      background: rgba(244, 162, 97, 0.22);
+      color: #F7D188;
+    }
+    .cat-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #FFF;
+    }
+    .cat-sight { background: var(--sight-color); }
+    .cat-food { background: var(--food-color); }
+    .cat-cafe { background: var(--cafe-color); }
+    .cat-spa { background: var(--spa-color); }
+    .cat-bar { background: #7C4DFF; }
+    .cat-transit { background: #4F6367; }
+    .cat-optional { background: #B07D22; }
+    .new-link-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F4A261;
+      color: #1B1633;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      color: var(--ink-muted);
+    }
+    .stop-card.is-bar .check-label { color: rgba(255, 255, 255, 0.75); }
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .stop-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .stop-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .stop-desc {
+      font-size: 0.92rem;
+      color: #364040;
+      margin-bottom: 10px;
+    }
+    .stop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .stop-tip {
+      font-size: 0.83rem;
+      background: #F8F3EB;
+      border-left: 3px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      color: #544735;
+      margin-bottom: 12px;
+    }
+    .stop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-map, .btn-locate {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-map {
+      background: #EDF5F4;
+      color: var(--emerald);
+      border: 1px solid #C4DFDC;
+    }
+    .btn-map:hover {
+      background: var(--emerald);
+      color: #FFF;
+    }
+    .btn-locate {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-locate:hover {
+      background: #E8DCCB;
+    }
+
+    /* Info Panels at Bottom */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #364040;
+    }
+    .info-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--terracotta);
+      font-weight: 900;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 44px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+    }
+
+    /* Custom Map Marker */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 12px;
+      border: 2.5px solid #FFF;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+    .hotel-pin {
+      width: 34px;
+      height: 34px;
+      background: #0F3D3E;
+      border: 3px solid #F7D188;
+      font-size: 15px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 38px 16px 32px; }
+      .container { padding: 20px 14px 48px; }
+      .timeline { padding-left: 22px; }
+      .stop-card { padding: 15px 16px; }
+      .stop-card::before { left: -18px; }
+      #map { height: 300px; }
+    }
+
+    @media print {
+      .sticky-nav, .map-card, .progress-bar-wrap, .stop-actions, .check-label { display: none !important; }
+      .day-section.hidden { display: block !important; }
+      .stop-card.hidden-by-filter { display: block !important; }
+      body { background: #FFF; }
+      .stop-card { break-inside: avoid; box-shadow: none; }
+      .stop-card.is-bar { background: #F5F2FA; color: #1E2424; border: 1px solid #999; }
+      .stop-card.is-bar .stop-name, .stop-card.is-bar .stop-desc, .stop-card.is-bar .stop-meta { color: #1E2424; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">✈️ 越南胡志明市 5 天 4 夜重新順遊規劃</div>
+      <h1>胡志明大頭洗完洗小頭</h1>
+      <p class="hero-sub">
+        以「<strong>西貢融合套房酒店 (Fusion Suites Saigon)</strong>」為核心據點，依地理分區重新編排五天順暢動線、錯開重份量餐點、將所有酒吧與新增地點全數安排於夜晚時段，並免去外食早餐行程。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-num">5 天 4 夜</div>
+          <div class="stat-label">不限日期・彈性節奏</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">29 處地點</div>
+          <div class="stat-label">含兩處新增地圖連結全收錄</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3 間精選酒吧</div>
+          <div class="stat-label">全數安排於夜晚微醺時段</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2 間舒壓 SPA</div>
+          <div class="stat-label">Day 2 感官療癒 × 古芝後放鬆</div>
+        </div>
+      </div>
+      <div class="hero-rules">
+        <span class="rule-chip">🍳 每日早餐於飯店享用</span>
+        <span class="rule-chip">📍 依第三郡／第一郡／古芝分區不走回頭路</span>
+        <span class="rule-chip">🍸 Qui Lounge &amp; POCPOC Garden 皆已排入夜晚</span>
+        <span class="rule-chip">🦞 錯開披薩・龍蝦Buffet・巨無霸法國麵包</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAV -->
+  <nav class="sticky-nav" aria-label="行程天數與篩選">
+    <div class="nav-inner">
+      <div class="day-tabs" id="dayTabs">
+        <button class="day-tab active" data-target="all">全部 5 天</button>
+        <button class="day-tab" data-target="1"><span class="day-dot" style="background:var(--day1)"></span>Day 1</button>
+        <button class="day-tab" data-target="2"><span class="day-dot" style="background:var(--day2)"></span>Day 2</button>
+        <button class="day-tab" data-target="3"><span class="day-dot" style="background:var(--day3)"></span>Day 3</button>
+        <button class="day-tab" data-target="4"><span class="day-dot" style="background:var(--day4)"></span>Day 4</button>
+        <button class="day-tab" data-target="5"><span class="day-dot" style="background:var(--day5)"></span>Day 5</button>
+      </div>
+      <div class="nav-actions">
+        <button class="filter-pill bar-filter" data-filter="bar">🍸 只看酒吧</button>
+        <button class="filter-pill" data-filter="food">🍽️ 美食咖啡</button>
+        <button class="filter-pill" data-filter="spa">💆 SPA</button>
+        <button class="btn-print" onclick="window.print()">🖨️ 列印 / 存PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- RESOLVED GOOGLE MAPS LINKS -->
+    <section class="resolved-grid" aria-label="新增地圖連結解析">
+      <div class="resolved-card">
+        <div class="resolved-top">
+          <span class="resolved-badge">✨ 新增連結 #1 解析完成</span>
+          <span class="resolved-day">已排入 Day 1 夜晚</span>
+        </div>
+        <h3>Qui Cuisine Mixology (Qui Lounge)</h3>
+        <p>第一郡 Lê Thánh Tôn 人氣時尚調酒餐酒館，氣氛華麗且調酒水準極高，剛好接在第一晚阮惠步行街 Chài Village 龍蝦晚餐之後步行前往。</p>
+        <a class="resolved-link" href="https://maps.app.goo.gl/REqirohHPHpEdrSx7" target="_blank" rel="noopener">開啟原 Google 地圖連結 ↗</a>
+      </div>
+      <div class="resolved-card">
+        <div class="resolved-top">
+          <span class="resolved-badge">✨ 新增連結 #2 解析完成</span>
+          <span class="resolved-day">已排入 Day 2 夜晚</span>
+        </div>
+        <h3>POCPOC Garden</h3>
+        <p>第三郡超知名露天 Beer Garden 與夜生活派對酒吧，越晚越熱鬧！距離第二天晚餐 Pizza 4P's Hai Bà Trưng 僅 4 分鐘車程，無縫接軌開喝。</p>
+        <a class="resolved-link" href="https://maps.app.goo.gl/5XbpXYUno7cuherb7" target="_blank" rel="noopener">開啟原 Google 地圖連結 ↗</a>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MAP -->
+    <section class="map-card">
+      <div class="map-header">
+        <div class="map-title">🗺️ 5 天路線互動地圖（點選天數可切換路線）</div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="day-dot" style="background:#0F3D3E;width:10px;height:10px;border:2px solid #C89B3C"></span>飯店基地</span>
+          <span class="legend-item"><span class="day-dot" style="background:var(--day1)"></span>D1 第一郡＆龍蝦</span>
+          <span class="legend-item"><span class="day-dot" style="background:var(--day2)"></span>D2 第三郡＆披薩</span>
+          <span class="legend-item"><span class="day-dot" style="background:var(--day3)"></span>D3 濱城＆花市</span>
+          <span class="legend-item"><span class="day-dot" style="background:var(--day4)"></span>D4 古芝＆放鬆</span>
+          <span class="legend-item"><span class="day-dot" style="background:var(--day5)"></span>D5 返程巡禮</span>
+        </div>
+      </div>
+      <div id="map"></div>
+      <div class="map-hint">
+        <span>💡 點擊下方任何行程卡片的「在地圖定位」，地圖會自動飛到該地點並顯示路線。</span>
+        <span id="mapStatus">顯示：全部 5 天市區景點（古芝地道位於西北郊區約 1.5 小時車程）</span>
+      </div>
+    </section>
+
+    <!-- PROGRESS CHECKLIST -->
+    <section class="progress-bar-wrap">
+      <div class="progress-text">🧳 旅途打卡進度：<span id="checkedCount">0</span> / <span id="totalCount">0</span> 個地點</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="filter-pill" id="resetChecks" style="font-size:0.75rem;">重設打卡</button>
+    </section>
+
+    <!-- ITINERARY CONTAINER -->
+    <div id="itineraryRoot"></div>
+
+    <!-- PLANNING NOTES & TIPS -->
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>✨ 行程重排亮點說明</h3>
+        <ul class="info-list">
+          <li><strong>不再連吃三頓大餐：</strong>原行程第 1 天連續排了 Pizza 4P's、Chài Village 龍蝦吃到飽與 Huynh Hoa 法國麵包；重排後將三者拆開至不同時段與天數，每一餐都能吃得過癮。</li>
+          <li><strong>三間酒吧全放夜晚：</strong>Qui Cuisine Mixology（Day 1）、POCPOC Garden（Day 2）、Pasteur Street Brewing Co.（Day 4），每天都有不同風格的西貢夜生活。</li>
+          <li><strong>Bánh Mì Hòa Mã 貼心處理：</strong>因每日早餐已在飯店解決，而此名店<strong>僅營業至 11:00</strong>，因此安排為 Day 3 上午 10:15 的「彈性早午餐小點」— 想打卡可兩人合點一份，吃太飽也能直接跳過不影響後續行程。</li>
+          <li><strong>兩場 SPA 精準排程：</strong>Noir. Spa 排在 Day 2 傍晚（就在晚餐 Pizza 4P's 正對面步行 1 分鐘！）；Norah Spa 排在 Day 4 古芝地道回程後，徹底釋放雙腿痠痛！</li>
+          <li><strong>合併重複咖啡廳：</strong>原 Day 3 與 Day 5 重複出現的 Little HaNoi Egg Coffee，主場安排於 Day 3 美術館旁的 Yersin 店（步行 3 分鐘），Day 5 亦保留可選順訪備註。</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>💡 胡志明市行前＆預約提醒</h3>
+        <ul class="info-list">
+          <li><strong>強烈建議提前預約：</strong><code>Pizza 4P's Hai Bà Trưng</code>、<code>Chài Village</code>（建議訂 17:30–18:00 戶外/窗邊位）、<code>Noir. Spa</code>、<code>Norah Spa</code>、<code>Qui Cuisine Mixology</code> 與 <code>POCPOC Garden</code>（週末建議先訂桌）。</li>
+          <li><strong>開放時間避雷：</strong>新定教堂平日 12:00–14:00 午休、週日多為禮拜不開放觀光；戰爭遺跡博物館 17:00 停止售票；美術館營業至 17:00；金龍水上木偶傍晚場次多為 17:00 與 18:15/18:30。</li>
+          <li><strong>交通工具：</strong>市區點與點之間距離極近（多數步行 3–8 分鐘或 Grab 車程 5 分鐘內），下載 <strong>Grab</strong> 並綁定信用卡即可輕鬆移動。</li>
+          <li><strong>古芝地道準備：</strong>建議預訂含飯店接送的「上午半日團（約 08:00–14:30）」，避開午後雷陣雨與尖峰塞車，穿著透氣好走、不怕髒的服裝與防蚊液。</li>
+          <li><strong>飯店免費福利：</strong>Fusion Suites Saigon 通常附設每日免費簡易按摩／SPA 體驗（視訂房方案而定），入住時記得先向櫃檯確認預約！</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>胡志明大頭洗完洗小頭｜5 天 4 夜順遊行程表</strong><br />
+    所有營業時間與演出場次建議出發前於 Google Maps 再次確認當週最新公告。祝旅途愉快、洗頭按摩雙倍舒暢！
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const HOTEL = {
+      name: "西貢融合套房酒店 (Fusion Suites Saigon)",
+      lat: 10.7725,
+      lng: 106.6889,
+      address: "3-5 Sương Nguyệt Anh, District 1"
+    };
+
+    const DAY_COLORS = {
+      1: "#D96B43",
+      2: "#0F6B5C",
+      3: "#C98A1C",
+      4: "#5C4B99",
+      5: "#2C7DA0"
+    };
+
+    const ITINERARY = [
+      {
+        day: 1,
+        title: "抵達胡志明・第一郡咖啡公寓、法式地標與 Chài Village 龍蝦調酒夜",
+        zone: "機場 → 第一郡黃金步行區（咖啡公寓 → 郵政局書街 → 市政廳 → Chài Village → Qui）",
+        breakfastNote: "✈️ 抵達日（免排早餐，抵飯店寄放行李後直接以清爽 Poke 開局，幫晚上龍蝦 Buffet 留胃！）",
+        stops: [
+          {
+            id: "d1-1",
+            time: "上午・抵達",
+            cat: "transit",
+            catLabel: "交通住宿",
+            name: "臺灣桃園國際機場 → 新山一國際機場 → 西貢融合套房酒店",
+            sub: "TPE → SGN → Fusion Suites Saigon",
+            desc: "抵達胡志明市新山一國際機場後，搭 Grab 前往第一郡的西貢融合套房酒店寄放行李或辦理入住，輕裝展開旅程。",
+            hours: "飯店 24 小時櫃檯",
+            address: "3-5 Sương Nguyệt Anh, Bến Thành, District 1",
+            tip: "機場入境排隊偶爾較久，建議預留 1 小時；入住時可順便向櫃檯預約飯店住客專屬 SPA 時段。",
+            lat: 10.7725, lng: 106.6889,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Fusion+Suites+Saigon+Ho+Chi+Minh"
+          },
+          {
+            id: "d1-2",
+            time: "午餐・12:15",
+            cat: "food",
+            catLabel: "清爽午餐",
+            name: "Poke Saigon（咖啡公寓 2 樓）",
+            sub: "42 Nguyễn Huệ 咖啡公寓內人氣夏威夷拌飯",
+            desc: "放完行李搭 Grab 約 6 分鐘抵達地標「咖啡公寓」！剛下飛機先吃清爽鮮美的自選 Poke Bowl 吹冷氣補體力，也完美幫今晚的 Chài Village 龍蝦大餐留好胃容量。",
+            hours: "每日 10:00 – 21:00",
+            address: "2F, 42 Nguyễn Huệ, Bến Nghé, District 1",
+            tip: "搭乘咖啡公寓電梯需付 3,000 VND 小額電梯費（部分店家消費可折抵），或走復古樓梯更有味道。",
+            lat: 10.7745, lng: 106.7037,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Poke+Saigon+42+Nguyen+Hue"
+          },
+          {
+            id: "d1-3",
+            time: "下午・13:15",
+            cat: "cafe",
+            catLabel: "景觀咖啡",
+            name: "% Arabica, 咖啡公寓（4 樓）",
+            sub: "京都人氣咖啡品牌 × 阮惠步行街高空陽台",
+            desc: "吃飽直接上同棟 4 樓！純白極簡空間配上一杯香濃 Kyoto Latte 提神，走到陽台就能俯瞰整個阮惠步行街街景。",
+            hours: "每日 07:00 – 22:00",
+            address: "4F, 42 Nguyễn Huệ, Bến Nghé, District 1",
+            tip: "陽台座位熱門，下午時段稍微等一下通常就有好位置可拍照。",
+            lat: 10.7746, lng: 106.7038,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Arabica+42+Nguyen+Hue+Ho+Chi+Minh"
+          },
+          {
+            id: "d1-4",
+            time: "下午・14:00",
+            cat: "sight",
+            catLabel: "設計逛街",
+            name: "The E.Y.E Saigon（咖啡公寓 4 樓）",
+            sub: "人氣設計選物與客製化帆布包品牌",
+            desc: "就在同一層樓！胡志明超紅的原創設計小店，主打質感帆布包、客製刺繡配飾與潮流紀念品，咖啡公寓三站一次完美收集。",
+            hours: "每日 10:00 – 22:00",
+            address: "4F, 42 Nguyễn Huệ, Bến Nghé, District 1",
+            tip: "同棟 42 號大樓內還有許多特色服飾與文創店，可順路上下樓層挖寶。",
+            lat: 10.7744, lng: 106.7036,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=The+EYE+Saigon+42+Nguyen+Hue"
+          },
+          {
+            id: "d1-5",
+            time: "下午・15:15",
+            cat: "sight",
+            catLabel: "經典地標",
+            name: "西貢中心郵政局",
+            sub: "Saigon Central Post Office",
+            desc: "從咖啡公寓步行約 8 分鐘（或 Grab 3 分鐘）！19 世紀法式殖民代表作，挑高拱形天花板與復古電話亭極具韻味，可在館內挑明信片寄回台灣。",
+            hours: "每日 07:30 – 18:00",
+            address: "2 Công xã Paris, Bến Nghé, District 1",
+            tip: "對面就是紅教堂（西貢聖母聖殿主教座堂），可順道欣賞外觀拍照。",
+            lat: 10.7798, lng: 106.7000,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Saigon+Central+Post+Office"
+          },
+          {
+            id: "d1-6",
+            time: "下午・16:00",
+            cat: "sight",
+            catLabel: "文青散步",
+            name: "胡志明市書街",
+            sub: "Đường Sách Nguyễn Văn Bình",
+            desc: "就在郵政局正隔壁步行 1 分鐘！林蔭大道兩側林立獨立書店、文創小店與戶外咖啡座，午後樹蔭下散步非常愜意。",
+            hours: "每日 08:00 – 21:00",
+            address: "Đường Nguyễn Văn Bình, Bến Nghé, District 1",
+            tip: "逛完往南步行約 5 分鐘即可直達市政廳與 Chài Village！",
+            lat: 10.7805, lng: 106.6995,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ho+Chi+Minh+City+Book+Street"
+          },
+          {
+            id: "d1-7",
+            time: "傍晚・16:50",
+            cat: "sight",
+            catLabel: "黃金時刻",
+            name: "胡志明市人民委員會大廳（市政廳）",
+            sub: "Ho Chi Minh City People's Committee & 阮惠步行街",
+            desc: "黃昏藍調時刻華麗的法式鵝黃建築會點起金黃燈光，搭配胡志明雕像廣場超好拍，拍完轉身步行 2 分鐘就能開吃龍蝦大餐！",
+            hours: "外觀 24 小時開放拍照（內部不對外開放）",
+            address: "86 Lê Thánh Tôn, Bến Nghé, District 1",
+            tip: "傍晚微風吹拂、燈光剛亮時最美，剛好作為開吃晚餐前的散步開胃。",
+            lat: 10.7765, lng: 106.7009,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ho+Chi+Minh+City+Peoples+Committee"
+          },
+          {
+            id: "d1-8",
+            time: "晚餐・17:45",
+            cat: "food",
+            catLabel: "龍蝦饗宴",
+            name: "Chài Village",
+            sub: "Saigon Garden 高空海鮮＆龍蝦現點吃到飽（首晚重頭戲！）",
+            desc: "位於阮惠步行街 99 號（咖啡公寓正對面）4–5 樓！第一天晚上直接大啖現點現做的鮮活龍蝦、螃蟹、生蠔與多種越式海鮮料理，配步行街夜景超過癮。",
+            hours: "每日 10:30–23:30（晚餐 Buffet 主力時段約 17:00–22:00）",
+            address: "4F-5F Saigon Garden, 99 Nguyễn Huệ, District 1",
+            tip: "建議提前訂 17:30–18:00 時段，食材最新鮮且容易安排到景觀露台區。",
+            lat: 10.7758, lng: 106.7019,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Chai+Village+99+Nguyen+Hue"
+          },
+          {
+            id: "d1-9",
+            time: "夜晚・20:30+",
+            cat: "bar",
+            catLabel: "酒吧夜生活",
+            isBar: true,
+            isNewLink: true,
+            name: "Qui Cuisine Mixology",
+            sub: "西貢指標級奢華調酒 Lounge & Mixology Bar",
+            desc: "吃完龍蝦散步約 6 分鐘（或 Grab 3 分鐘）就到日本街附近的 Qui Lounge！燈光摩登優雅、創意雞尾酒水準極高，常有駐場 DJ 營造微醺都會氛圍，為第一晚畫下迷人句點。",
+            hours: "每日約 17:30 – 03:00",
+            address: "22 Lê Thánh Tôn, Bến Nghé, District 1",
+            tip: "Dress code 建議 Smart Casual（避免夾腳拖與運動背心），熱門時段建議先預約吧台或沙發座。",
+            lat: 10.7808, lng: 106.7047,
+            mapUrl: "https://maps.app.goo.gl/REqirohHPHpEdrSx7"
+          }
+        ]
+      },
+      {
+        day: 2,
+        title: "第三郡粉紅教堂、歷史藝文・感官 SPA、Pizza 4P's 與露天派對夜",
+        zone: "第三郡＆Hai Bà Trưng 走廊（上午粉紅教堂順光開拍 → 傍晚 SPA 披薩酒吧一條龍！）",
+        breakfastNote: "🍳 西貢融合套房酒店享用早餐後出發（約 09:30 出門，剛好趕上新定教堂上午開放時段！）",
+        stops: [
+          {
+            id: "d2-1",
+            time: "上午・09:45",
+            cat: "sight",
+            catLabel: "人氣地標",
+            name: "新定教堂（粉紅教堂）",
+            sub: "Nhà thờ Tân Định",
+            desc: "胡志明市最具代表性的夢幻粉紅哥德式教堂！上午 10 點前後順光柔和又避開 12:00–14:00 午休時段，拍照最美。",
+            hours: "週一至五 08:00–12:00、14:00–17:00（週六下午＆週日多僅限禮拜）",
+            address: "289 Hai Bà Trưng, District 3",
+            tip: "若遇彌撒不開放進入內部，可到斜對面 Cộng Cà Phê 二樓陽台拍絕美教堂全景！",
+            lat: 10.7890, lng: 106.6905,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Tan+Dinh+Church+Ho+Chi+Minh"
+          },
+          {
+            id: "d2-2",
+            time: "上午・11:00",
+            cat: "cafe",
+            catLabel: "藝文咖啡",
+            name: "Sun Life Flagship - De La Sól",
+            sub: "設計感藝術展覽空間 × 質感咖啡廳",
+            desc: "距離粉紅教堂車程 3 分鐘（步行 8 分鐘）！結合免費當代藝術展演、極簡建築線條與舒適咖啡吧的複合空間，避開烈日喝杯冰飲歇腳。",
+            hours: "每日約 09:00 – 21:00（依檔期展覽微調）",
+            address: "244 Pasteur, District 3",
+            tip: "室內冷氣涼爽好拍，逛完直接往南吃胡志明最狂法國麵包！",
+            lat: 10.7854, lng: 106.6889,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Sun+Life+Flagship+De+La+Sol+244+Pasteur"
+          },
+          {
+            id: "d2-3",
+            time: "午餐・12:30",
+            cat: "food",
+            catLabel: "必吃美食",
+            name: "Bánh Mì Huynh Hoa 法國麵包",
+            sub: "胡志明最狂爆餡越式法國麵包",
+            desc: "外酥內軟的法國麵包塞滿超厚肝醬、多種火腿與肉鬆，份量巨無霸！因為距離西貢融合套房酒店步行只要 4 分鐘，買完還能順便帶回飯店吹冷氣享用、稍作午休。",
+            hours: "每日 06:00 – 22:00",
+            address: "26 Lê Thị Riêng, Bến Thành, District 1",
+            tip: "一條份量非常大，建議 2 人合吃一條剛剛好，蔬菜會分開包裝方便調整辣度。",
+            lat: 10.7717, lng: 106.6921,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Banh+Mi+Huynh+Hoa+26+Le+Thi+Rieng"
+          },
+          {
+            id: "d2-4",
+            time: "下午・14:00",
+            cat: "sight",
+            catLabel: "歷史景點",
+            name: "戰爭遺跡博物館",
+            sub: "War Remnants Museum（建議停留 1.5–2 小時）",
+            desc: "從飯店向北搭 Grab 約 5 分鐘即達。館內展出越戰時期珍貴歷史影像、紀實攝影與戶外戰機坦克，是認識越南現代史必訪地標。",
+            hours: "每日 07:30 – 17:30（最後售票約 17:00）",
+            address: "28 Võ Văn Tần, District 3",
+            tip: "午後最熱時段待在冷氣博物館內最舒服！部分歷史照片較寫實震撼，可依心情節奏參觀。",
+            lat: 10.7795, lng: 106.6921,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=War+Remnants+Museum+Ho+Chi+Minh"
+          },
+          {
+            id: "d2-5",
+            time: "傍晚・16:30",
+            cat: "spa",
+            catLabel: "舒壓 SPA",
+            name: "Noir. Spa",
+            sub: "沉浸式感官療癒按摩",
+            desc: "從博物館搭 Grab 4 分鐘即達！由專業視障按摩師提供細膩手法，在靜謐香氛中徹底釋放走了一天的疲勞。",
+            hours: "每日 10:00 – 22:00",
+            address: "178B Hai Bà Trưng, Đa Kao, District 1",
+            tip: "就在晚餐 Pizza 4P's 正對面！強烈建議提前線上預約 60–90 分鐘療程。",
+            lat: 10.7848, lng: 106.6948,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Noir+Spa+178B+Hai+Ba+Trung"
+          },
+          {
+            id: "d2-6",
+            time: "晚餐・18:30",
+            cat: "food",
+            catLabel: "人氣餐廳",
+            name: "Pizza 4P's Hai Bà Trưng",
+            sub: "越南超人氣日系手作起司窯烤披薩",
+            desc: "做完 SPA 過個馬路步行 1 分鐘就到！必點自家製布拉塔起司帕瑪火腿披薩（可雙拼口味）與招牌蟹肉番茄奶油義大利麵。",
+            hours: "週一至五 11:00–23:00｜週六日 10:00–23:00",
+            address: "151B Hai Bà Trưng, District 3",
+            tip: "分店人氣超高，務必提前至官網預訂晚餐時段！",
+            lat: 10.7842, lng: 106.6942,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Pizza+4Ps+151B+Hai+Ba+Trung"
+          },
+          {
+            id: "d2-7",
+            time: "夜晚・21:00+",
+            cat: "bar",
+            catLabel: "酒吧夜生活",
+            isBar: true,
+            isNewLink: true,
+            name: "POCPOC Garden",
+            sub: "胡志明人氣露天 Beer Garden × Live DJ 派對酒吧",
+            desc: "距離 Pizza 4P's 僅 4 分鐘車程！超大空間的露天啤酒花園，現場 DJ 音樂、燈光氣氛與冰涼生啤調酒一次到位，感受最道地的西貢夜生活能量。結束後搭 Grab 5 分鐘即回飯店。",
+            hours: "每日約 17:00/19:00 – 02:00+",
+            address: "79A Nguyễn Đình Chiểu, District 3",
+            tip: "約 21:00 後氣氛最嗨！建議提前訂位，穿著輕鬆有型即可入場。",
+            lat: 10.7810, lng: 106.6927,
+            mapUrl: "https://maps.app.goo.gl/5XbpXYUno7cuherb7"
+          }
+        ]
+      },
+      {
+        day: 3,
+        title: "在地市場、美術館與蛋咖啡・水上木偶＋胡氏紀花市夜市",
+        zone: "濱城／美術館文化區 → 陶丹公園 → 第十郡胡氏紀夜市",
+        breakfastNote: "🍳 西貢融合套房酒店享用早餐（若想打卡 Bánh Mì Hòa Mã 可留一點胃！）",
+        stops: [
+          {
+            id: "d3-0",
+            time: "上午・10:15（彈性加碼）",
+            cat: "optional",
+            catLabel: "彈性早午餐小點",
+            isOptional: true,
+            name: "Bánh Mì Hòa Mã",
+            sub: "胡志明傳奇老字號鐵板法國麵包（Bánh Mì Chảo）",
+            desc: "距離飯店僅 3 分鐘車程的 60 年老店，現煎鐵板荷包蛋、火腿香腸配酥脆麵包是經典古早味。",
+            hours: "每日 06:00 – 11:00（售完提早打烊）",
+            address: "53 Cao Thắng, District 3",
+            tip: "⚠️ 因每日早餐都在飯店吃，而這家只開到 11:00！建議當作 10:15 輕食小點兩人合點一份體驗；若飯店早餐吃太飽，可直接跳過前往濱城市場。",
+            lat: 10.7720, lng: 106.6828,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Banh+Mi+Hoa+Ma+53+Cao+Thang"
+          },
+          {
+            id: "d3-1",
+            time: "上午・10:45",
+            cat: "sight",
+            catLabel: "在地市場",
+            name: "濱城市場（Bến Thành Market）",
+            sub: "胡志明最具代表性的傳統室內大市場",
+            desc: "採買越南腰果、果乾、濾掛咖啡、草編包與各式伴手禮的好地方，五彩繽紛的攤位充滿濃濃熱帶市集風情。",
+            hours: "日間市場 06:00 – 18:00（外圍夜市 18:00 – 22:00）",
+            address: "Lê Lợi, Bến Thành, District 1",
+            tip: "購物記得貨比三家並溫和議價（從開價約 5–6 折談起），注意隨身財物安全。",
+            lat: 10.7725, lng: 106.6980,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ben+Thanh+Market+Ho+Chi+Minh"
+          },
+          {
+            id: "d3-2",
+            time: "午餐・12:15",
+            cat: "food",
+            catLabel: "米其林必比登",
+            name: "Bếp Mẹ Ỉn - 阮泰平店",
+            sub: "隱身巷弄的人氣越式家常料理",
+            desc: "從濱城市場步行約 5 分鐘！復古彩繪牆面氛圍滿分，必點酥脆越式煎餅（Bánh Xèo）、椰子殼海鮮炒飯與焦糖控肉。",
+            hours: "每日 10:30 – 22:00",
+            address: "165/50 Nguyễn Thái Bình, District 1",
+            tip: "位置就在美術館與 Little HaNoi Egg Coffee 旁邊，午餐後完全免搭車直接步行串聯！",
+            lat: 10.7691, lng: 106.6979,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Bep+Me+In+165/50+Nguyen+Thai+Binh"
+          },
+          {
+            id: "d3-3",
+            time: "下午・13:45",
+            cat: "sight",
+            catLabel: "藝術建築",
+            name: "胡志明市美術館",
+            sub: "HCMC Museum of Fine Arts（建議停留 1.5–2 小時）",
+            desc: "從 Bếp Mẹ Ỉn 步行只要 2 分鐘！法越融合的鵝黃色百年豪宅、精緻彩繪玻璃、花磚地板與復古鐵門電梯，每個角落都像電影場景。",
+            hours: "每日 08:00 – 17:00（門票約 30,000 VND）",
+            address: "97A Phó Đức Chính, District 1",
+            tip: "館內共三棟展覽區，建議先上頂樓再慢慢往下逛，中庭與二樓拱窗光影絕美。",
+            lat: 10.7699, lng: 106.6992,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ho+Chi+Minh+City+Museum+of+Fine+Arts"
+          },
+          {
+            id: "d3-4",
+            time: "下午・15:45",
+            cat: "cafe",
+            catLabel: "招牌蛋咖啡",
+            name: "Little HaNoi Egg Coffee (Yersin)",
+            sub: "綿密絲滑的河內古早味蛋咖啡",
+            desc: "距離美術館步行僅 3 分鐘！藏在老宅巷弄裡的超人氣咖啡廳，厚厚一層如提拉米蘇般綿密的蛋奶泡配濃厚越式咖啡，冷熱都好喝。",
+            hours: "每日 07:00 – 22:00",
+            address: "119/5 Yersin, Phạm Ngũ Lão, District 1",
+            tip: "這家已合併原行程第 5 天的重複分店；若喝完意猶未盡，Day 5 返程前也可再訪！",
+            lat: 10.7689, lng: 106.6968,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Little+HaNoi+Egg+Coffee+119/5+Yersin"
+          },
+          {
+            id: "d3-5",
+            time: "傍晚・17:00 或 18:15",
+            cat: "sight",
+            catLabel: "傳統表演",
+            name: "金龍水上木偶劇院",
+            sub: "Golden Dragon Water Puppet Theatre（演出約 50 分鐘）",
+            desc: "就在飯店旁的陶丹公園內！欣賞越南國寶級水中木偶戲，現場搭配傳統民樂與歌聲，生動演繹越南鄉村生活與神話傳說。",
+            hours: "傍晚場次多為 17:00 及 18:15 / 18:30（依當日公告）",
+            address: "55B Nguyễn Thị Minh Khai, District 1",
+            tip: "劇院離西貢融合套房酒店步行僅 5 分鐘，看戲前可順路回飯店放伴手禮、稍微梳洗！建議提前買票選中前排視野較佳。",
+            lat: 10.7756, lng: 106.6930,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Golden+Dragon+Water+Puppet+Theatre"
+          },
+          {
+            id: "d3-6",
+            time: "晚餐＆夜市・19:30",
+            cat: "food",
+            catLabel: "夜市美食＆花市",
+            name: "胡氏紀鮮花集散市場 & 夜市美食街",
+            sub: "Hồ Thị Kỷ Flower Market & Night Food Street",
+            desc: "看完木偶戲搭 Grab 約 8 分鐘！先穿梭 24 小時繽紛批發花市，再一頭栽進熱鬧滾滾的美食街：烤牛肉串、越式米紙披薩、海鮮燒烤、柬埔寨甜湯一路吃到底！",
+            hours: "花市 24 小時｜美食街約 15:00 – 23:00（18:00 後最熱鬧）",
+            address: "Hẻm 52 Hồ Thị Kỷ, District 10",
+            tip: "夜市以現金小鈔交易為主，建議準備 20k / 50k 越南盾方便點餐；吃飽喝足搭車約 8 分鐘即可輕鬆回飯店休息，保留體力給隔天古芝地道！",
+            lat: 10.7649, lng: 106.6774,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ho+Thi+Ky+Flower+Market+Ho+Chi+Minh"
+          }
+        ]
+      },
+      {
+        day: 4,
+        title: "古芝地道半日冒險・椰子冰 × 深層 SPA × 河粉＆精釀收尾夜",
+        zone: "古芝郊區半日遊 → 飯店周邊消暑放鬆 → 第一郡精釀啤酒",
+        breakfastNote: "🍳 西貢融合套房酒店早起吃飽早餐（建議 07:30–08:00 出發參加古芝半日團）",
+        stops: [
+          {
+            id: "d4-1",
+            time: "上午～午後・08:00–14:30",
+            cat: "sight",
+            catLabel: "郊區探險",
+            name: "古芝地道（Củ Chi Tunnels）",
+            sub: "越戰地下奇蹟・含來回車程約 5–6 小時",
+            desc: "上午出發避開午後高溫與尖峰車潮！實際鑽進狹窄的地道網絡、觀看越戰時期巧奪天工的偽裝陷阱與地下指揮所，還可自費體驗實彈射擊與品嚐戰時樹薯。",
+            hours: "每日 07:00 – 17:00（建議參加上午含接送半日團）",
+            address: "Củ Chi District, Ho Chi Minh City（距市區約 1.5 小時車程）",
+            tip: "建議穿耐髒運動鞋、透氣衣物並帶防蚊液與水壺；下午約 14:30 回到飯店後可先沖個涼換上清爽衣服！",
+            lat: 11.1424, lng: 106.4628,
+            isFar: true,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Cu+Chi+Tunnels+Ho+Chi+Minh"
+          },
+          {
+            id: "d4-2",
+            time: "下午・15:30",
+            cat: "cafe",
+            catLabel: "消暑甜點",
+            name: "Cà-rem",
+            sub: "人氣泰式椰子殼冰淇淋＆手工義式冰品",
+            desc: "古芝地道回到飯店梳洗後，步行只要 5 分鐘！吃一碗清涼香濃的椰子冰淇淋配豐富配料，瞬間洗去叢林探險的暑氣。",
+            hours: "每日約 12:00 – 22:00（偶爾週一公休，建議出發前確認）",
+            address: "191 Cách Mạng Tháng Tám, District 3",
+            tip: "就在飯店轉角不遠處，超適合當作半日遊回程的第一站小確幸！",
+            lat: 10.7746, lng: 106.6852,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Ca-rem+191+Cach+Mang+Thang+Tam+Ho+Chi+Minh"
+          },
+          {
+            id: "d4-3",
+            time: "傍晚・17:00",
+            cat: "spa",
+            catLabel: "舒壓 SPA",
+            name: "Norah Spa",
+            sub: "高評價越式精油按摩＆放鬆 SPA",
+            desc: "走完古芝地道最需要的一站！溫馨質感環境搭配道地舒緩按摩，把這四天累積的腿部疲勞與緊繃肩頸通通按開。",
+            hours: "每日 09:30 – 23:00",
+            address: "114 Lê Thị Hồng Gấm, District 1（第一郡另有 74C Hai Bà Trưng 等分店）",
+            tip: "營業時間到晚上 11 點非常彈性，建議預約 90 分鐘療程，徹底享受「洗完再按」的度假節奏！",
+            lat: 10.7694, lng: 106.6976,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Norah+Spa+114+Le+Thi+Hong+Gam"
+          },
+          {
+            id: "d4-4",
+            time: "晚餐・19:00",
+            cat: "food",
+            catLabel: "經典河粉",
+            name: "Phở Hùng",
+            sub: "西貢老牌人氣生熟牛肉河粉（營業至凌晨 1 點！）",
+            desc: "按摩完喝一碗熱騰騰的濃郁清甜牛骨湯！招牌特別綜合牛肉河粉（Phở Đặc Biệt）配九層塔、豆芽與擠上新鮮金桔，簡單卻令人回味無窮。",
+            hours: "每日 06:00 – 01:00（凌晨）",
+            address: "241-243 Nguyễn Trãi, District 1",
+            tip: "因為營業到凌晨 1 點，如果想先喝酒再吃熱湯河粉當宵夜，也可以和下一站精釀酒吧自由互換順序！",
+            lat: 10.7654, lng: 106.6889,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Pho+Hung+241+Nguyen+Trai+Ho+Chi+Minh"
+          },
+          {
+            id: "d4-5",
+            time: "夜晚・20:45+",
+            cat: "bar",
+            catLabel: "酒吧夜生活",
+            isBar: true,
+            name: "Pasteur Street Brewing Co.",
+            sub: "越南精釀啤酒先驅・隱密巷弄原創酒館（最後一夜乾杯！）",
+            desc: "胡志明最後一個夜晚，就留給最經典的越南在地精釀！必點招牌茉莉花 IPA（Jasmine IPA）、百香果小麥啤酒或品飲組（Tasting Flight），為四晚西貢微醺之旅畫下完美句點。",
+            hours: "週日至四 11:00–23:00｜週五六 11:00–00:00",
+            address: "144/3 Pasteur, Bến Nghé, District 1",
+            tip: "酒館藏在 Pasteur 街的小巷內，跟著招牌走進去別有洞天；也提供多款美式下酒小點。",
+            lat: 10.7783, lng: 106.6997,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Pasteur+Street+Brewing+144+Pasteur"
+          }
+        ]
+      },
+      {
+        day: 5,
+        title: "優雅收尾・獨立宮歷史巡禮、鴉片工廠告別午餐＆返台",
+        zone: "第一郡近飯店輕鬆半日 → 新山一國際機場",
+        breakfastNote: "🍳 西貢融合套房酒店最後一次悠閒早餐，整理行李後先寄放飯店櫃檯",
+        stops: [
+          {
+            id: "d5-1",
+            time: "上午・09:30",
+            cat: "sight",
+            catLabel: "歷史建築",
+            name: "獨立宮（統一宮）",
+            sub: "Independence Palace（建議停留 1–1.5 小時）",
+            desc: "距離飯店步行約 8 分鐘！昔日南越總統府，完整保留 1960 年代復古會議室、頂樓停機坪與地下作戰碉堡，建築風格極具時代特色。",
+            hours: "每日 07:00 – 18:00（售票至下午約 16:00）",
+            address: "135 Nam Kỳ Khởi Nghĩa, Bến Thành, District 1",
+            tip: "參觀宮殿建議穿著端莊（避免過短衣物）；戶外草坪與大門鐵柵欄非常好拍。",
+            lat: 10.7769, lng: 106.6953,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Independence+Palace+Ho+Chi+Minh"
+          },
+          {
+            id: "d5-2",
+            time: "告別午餐・11:15",
+            cat: "food",
+            catLabel: "殖民中庭餐廳",
+            name: "鴉片工廠（The Refinery）",
+            sub: "百年法屬鴉片加工廠改建・優雅歐風中庭餐酒館",
+            desc: "距離獨立宮車程僅 3 分鐘！在充滿綠意與殖民時期拱門的靜謐中庭裡，享用精緻法式午間套餐、油封鴨或牛排配一杯氣泡飲，為胡志明之旅畫下最從容優雅的句點。",
+            hours: "每日 11:00 – 23:00（Happy Hour 15:30–18:00）",
+            address: "74 Hai Bà Trưng, Bến Nghé, District 1",
+            tip: "若時間充裕且想念蛋咖啡，附近第一郡亦有 Little HaNoi Egg Coffee 分店可外帶一杯；用完午餐後即可返回飯店拿行李前往機場。",
+            lat: 10.7777, lng: 106.7041,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Refinery+74+Hai+Ba+Trung+Ho+Chi+Minh"
+          },
+          {
+            id: "d5-3",
+            time: "下午・返程",
+            cat: "transit",
+            catLabel: "平安返台",
+            name: "西貢融合套房酒店取行李 → 新山一國際機場 → 臺灣桃園國際機場",
+            sub: "Fusion Suites Saigon → SGN → TPE",
+            desc: "回到飯店領取寄放行李，搭 Grab 前往新山一國際機場辦理登機手續，滿載回憶與伴手禮平安返台！",
+            hours: "建議於起飛前 3 小時抵達機場",
+            address: "Tân Sơn Nhất International Airport (SGN)",
+            tip: "胡志明市區往機場方向容易塞車，加上出境海關排隊時間，強烈建議預留充足交通與報到時間！",
+            lat: 10.8185, lng: 106.6588,
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Tan+Son+Nhat+International+Airport"
+          }
+        ]
+      }
+    ];
+
+    // State
+    let activeDay = "all";
+    let activeFilter = null;
+    const STORAGE_KEY = "hcmc_itinerary_checks_v1";
+    let checkedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    // Render Itinerary
+    const root = document.getElementById("itineraryRoot");
+    function renderItinerary() {
+      root.innerHTML = "";
+      ITINERARY.forEach(dayObj => {
+        const routeNames = dayObj.stops.map(s => s.name.split("（")[0].split(" → ")[0]).join(" → ");
+        const section = document.createElement("section");
+        section.className = "day-section";
+        section.id = `day-${dayObj.day}`;
+        section.dataset.day = dayObj.day;
+
+        const stopsHTML = dayObj.stops.map((stop, idx) => {
+          const isChecked = checkedSet.has(stop.id);
+          const catClass = `cat-${stop.cat}`;
+          const cardClasses = [
+            "stop-card",
+            stop.isBar ? "is-bar" : "",
+            stop.isOptional ? "is-optional" : "",
+            isChecked ? "checked" : ""
+          ].filter(Boolean).join(" ");
+
+          return `
+            <article class="${cardClasses}" data-id="${stop.id}" data-cat="${stop.cat}" data-day="${dayObj.day}">
+              <div class="stop-top">
+                <div class="stop-badges">
+                  <span class="time-badge">${stop.time}</span>
+                  <span class="cat-badge ${catClass}">${stop.catLabel}</span>
+                  ${stop.isNewLink ? '<span class="new-link-badge">✨ 新增連結地點</span>' : ''}
+                </div>
+                <label class="check-label">
+                  <input type="checkbox" data-check="${stop.id}" ${isChecked ? "checked" : ""} />
+                  <span>已去過</span>
+                </label>
+              </div>
+              <h3 class="stop-name">${idx + 1}. ${stop.name}</h3>
+              <div class="stop-sub">${stop.sub}</div>
+              <p class="stop-desc">${stop.desc}</p>
+              <div class="stop-meta">
+                <span>🕒 ${stop.hours}</span>
+                <span>📍 ${stop.address}</span>
+              </div>
+              ${stop.tip ? `<div class="stop-tip">💡 ${stop.tip}</div>` : ""}
+              <div class="stop-actions">
+                <a class="btn-map" href="${stop.mapUrl}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>
+                <button class="btn-locate" type="button" onclick="focusOnMap('${stop.id}')">🎯 在地圖定位</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        section.innerHTML = `
+          <div class="day-banner" data-day="${dayObj.day}">
+            <div class="day-banner-top">
+              <span class="day-tag" style="background:${DAY_COLORS[dayObj.day]}">Day ${dayObj.day}</span>
+              <span class="day-zone">${dayObj.zone}</span>
+            </div>
+            <h2>${dayObj.title}</h2>
+            <div class="day-route-chain"><strong>動線順覽：</strong>${routeNames}</div>
+            <div class="day-hotel-breakfast">${dayObj.breakfastNote}</div>
+          </div>
+          <div class="timeline">${stopsHTML}</div>
+        `;
+        root.appendChild(section);
+      });
+
+      attachCheckboxListeners();
+      updateProgress();
+      applyFilters();
+    }
+
+    function attachCheckboxListeners() {
+      document.querySelectorAll('input[data-check]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.check;
+          const card = e.target.closest('.stop-card');
+          if (e.target.checked) {
+            checkedSet.add(id);
+            card.classList.add('checked');
+          } else {
+            checkedSet.delete(id);
+            card.classList.remove('checked');
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedSet]));
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const total = ITINERARY.reduce((acc, d) => acc + d.stops.length, 0);
+      const checked = checkedSet.size;
+      document.getElementById("checkedCount").textContent = checked;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("progressFill").style.width = `${Math.round((checked / total) * 100)}%`;
+    }
+
+    document.getElementById("resetChecks").addEventListener("click", () => {
+      checkedSet.clear();
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('input[data-check]').forEach(cb => {
+        cb.checked = false;
+        cb.closest('.stop-card').classList.remove('checked');
+      });
+      updateProgress();
+    });
+
+    function applyFilters() {
+      document.querySelectorAll('.day-section').forEach(sec => {
+        const d = sec.dataset.day;
+        const matchDay = (activeDay === "all" || activeDay === d);
+        sec.classList.toggle('hidden', !matchDay);
+      });
+
+      document.querySelectorAll('.stop-card').forEach(card => {
+        const cat = card.dataset.cat;
+        let show = true;
+        if (activeFilter === "bar") show = (cat === "bar");
+        else if (activeFilter === "food") show = (cat === "food" || cat === "cafe" || cat === "optional");
+        else if (activeFilter === "spa") show = (cat === "spa");
+        card.classList.toggle('hidden-by-filter', !show);
+      });
+
+      // Hide day sections with 0 visible cards when category filter is active
+      if (activeFilter) {
+        document.querySelectorAll('.day-section').forEach(sec => {
+          if (!sec.classList.contains('hidden')) {
+            const visibleCards = sec.querySelectorAll('.stop-card:not(.hidden-by-filter)').length;
+            if (visibleCards === 0) sec.classList.add('hidden');
+          }
+        });
+      }
+
+      updateMapLayers();
+    }
+
+    // Tabs & Filter Listeners
+    document.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeDay = btn.dataset.target;
+        applyFilters();
+      });
+    });
+
+    document.querySelectorAll('.filter-pill[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        if (activeFilter === f) {
+          activeFilter = null;
+          btn.classList.remove('active');
+        } else {
+          document.querySelectorAll('.filter-pill[data-filter]').forEach(b => b.classList.remove('active'));
+          activeFilter = f;
+          btn.classList.add('active');
+          // Switch to all days so user immediately sees all matching spots across the 5 days
+          if (activeDay !== "all") {
+            activeDay = "all";
+            document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.target === "all"));
+          }
+        }
+        applyFilters();
+      });
+    });
+
+    // Leaflet Interactive Map
+    let map = null;
+    const markersById = {};
+    const dayLayerGroups = {};
+
+    function initMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("map").innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#5C6666;font-size:0.9rem;padding:20px;text-align:center;">地圖需連網載入 OpenStreetMap 圖資；所有行程卡片皆附有直接開啟 Google 地圖按鈕！</div>';
+        return;
+      }
+
+      map = L.map('map', { scrollWheelZoom: false }).setView([10.777, 106.695], 14);
+
+      const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+      const osmStandard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      });
+      const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      });
+
+      esriStreet.addTo(map);
+      esriStreet.once('tileerror', () => {
+        if (map.hasLayer(esriStreet)) {
+          map.removeLayer(esriStreet);
+          osmStandard.addTo(map);
+        }
+      });
+      L.control.layers({
+        "🗺️ 街道地圖": esriStreet,
+        "📍 OpenStreetMap": osmStandard,
+        "🛰️ 衛星地圖": esriSatellite
+      }, null, { position: 'topright' }).addTo(map);
+
+      // Hotel Marker
+      const hotelIcon = L.divIcon({
+        className: '',
+        html: '<div class="custom-pin hotel-pin">🏨</div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+      L.marker([HOTEL.lat, HOTEL.lng], { icon: hotelIcon, zIndexOffset: 1000 })
+        .addTo(map)
+        .bindPopup(`<strong>🏨 ${HOTEL.name}</strong><br/><span style="font-size:12px;color:#555">${HOTEL.address}<br/>四晚住宿基地＆每日早餐</span>`);
+
+      // Day Layers
+      ITINERARY.forEach(dayObj => {
+        const group = L.layerGroup();
+        const cityCoords = [];
+
+        dayObj.stops.forEach((stop, idx) => {
+          const iconHtml = stop.isBar
+            ? `<div class="custom-pin" style="background:#251F47;border-color:#F4A261;">🍸</div>`
+            : `<div class="custom-pin" style="background:${DAY_COLORS[dayObj.day]};">${idx + 1}</div>`;
+
+          const marker = L.marker([stop.lat, stop.lng], {
+            icon: L.divIcon({
+              className: '',
+              html: iconHtml,
+              iconSize: [28, 28],
+              iconAnchor: [14, 14]
+            })
+          }).bindPopup(`
+            <div style="font-family:'Noto Sans TC',sans-serif;min-width:190px;">
+              <div style="font-size:11px;font-weight:800;color:${DAY_COLORS[dayObj.day]};margin-bottom:2px;">Day ${dayObj.day}・${stop.time}</div>
+              <div style="font-size:14px;font-weight:800;margin-bottom:4px;">${stop.name}</div>
+              <div style="font-size:12px;color:#555;margin-bottom:6px;">🕒 ${stop.hours}</div>
+              <a href="${stop.mapUrl}" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:#0F3D3E;">開啟 Google 地圖 ↗</a>
+            </div>
+          `);
+
+          marker.addTo(group);
+          markersById[stop.id] = { marker, stop, day: dayObj.day };
+
+          if (!stop.isFar) {
+            cityCoords.push([stop.lat, stop.lng]);
+          }
+        });
+
+        if (cityCoords.length > 1) {
+          L.polyline(cityCoords, {
+            color: DAY_COLORS[dayObj.day],
+            weight: 3.5,
+            opacity: 0.72,
+            dashArray: '6, 8'
+          }).addTo(group);
+        }
+
+        dayLayerGroups[dayObj.day] = group;
+        group.addTo(map);
+      });
+    }
+
+    function updateMapLayers() {
+      if (!map) return;
+      const visibleBounds = [];
+
+      ITINERARY.forEach(dayObj => {
+        const group = dayLayerGroups[dayObj.day];
+        if (!group) return;
+        const showDay = (activeDay === "all" || activeDay === String(dayObj.day));
+        if (showDay) {
+          if (!map.hasLayer(group)) group.addTo(map);
+          dayObj.stops.forEach(s => {
+            if (!s.isFar) visibleBounds.push([s.lat, s.lng]);
+          });
+        } else {
+          if (map.hasLayer(group)) map.removeLayer(group);
+        }
+      });
+
+      const statusEl = document.getElementById("mapStatus");
+      if (activeDay === "all") {
+        statusEl.textContent = "顯示：全部 5 天市區景點（古芝地道位於西北郊區約 1.5 小時車程）";
+      } else {
+        statusEl.textContent = `顯示：Day ${activeDay} 路線（點擊地標圖示可看詳情）`;
+      }
+
+      if (visibleBounds.length > 0) {
+        map.fitBounds(visibleBounds, { padding: [36, 36], maxZoom: 15 });
+      }
+    }
+
+    window.focusOnMap = function(stopId) {
+      const entry = markersById[stopId];
+      if (!entry || !map) return;
+      if (!map.hasLayer(dayLayerGroups[entry.day])) {
+        dayLayerGroups[entry.day].addTo(map);
+      }
+      document.querySelector('.map-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        map.flyTo([entry.stop.lat, entry.stop.lng], entry.stop.isFar ? 12 : 16, { duration: 0.8 });
+        entry.marker.openPopup();
+      }, 350);
+    };
+
+    // Init
+    initMap();
+    renderItinerary();
+  </script>
+</body>
+</html>
